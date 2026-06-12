@@ -1,29 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
+import miamiBg from "../assets/miami-bg.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Miami Vibes" },
+      { name: "description", content: "A Miami-themed static page with a notebook-style link." },
+      { property: "og:title", content: "Miami Vibes" },
+      { property: "og:description", content: "A Miami-themed static page with a notebook-style link." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
     <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+      className="relative flex min-h-screen items-start justify-center overflow-hidden"
+      style={{
+        backgroundImage: `url(${miamiBg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+      <a
+        href="https://duck.ai/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="notebook-tab group"
+      >
+        <span className="notebook-text">Amazon</span>
+      </a>
     </div>
   );
 }
